@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Yann Teytaut | Academic Website</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: #fcfcfc;
+    color: #333;
+    line-height: 1.7;
+}
+
+a{
+    color: #8250c8; %#315b80;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #5B5091; #172f49;
+    text-decoration: underline;
+}
+
+p.bullet {
+    position: relative;
+    padding-left: 18px;
+}
+
+p.bullet::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: black;#8499b5;
+    font-size: 12px;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #ebebeb; #f7f8fa;
+    padding: 45px 30px;
+    text-align: center;
+    border-right: 1px solid #e8e8e8;
+}
+
+.profile-photo {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #dce2e8;
+    border: 1.5px solid black;
+    margin-bottom: 20px;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.contact {
+    text-align: left;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.contact div {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact span {
+    font-size: 17px;
+    width: 22px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 280px;
+    min-height: 100vh;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 25px 20px;
+    border-bottom: 1px solid #eee;
+    background: #f0f0f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+    padding-bottom: 5px;
+}
+
+.navbar button:hover,
+.navbar button.active {
+    color: #315b80;
+    border-bottom: 2px solid #315b80;
+}
+
+/* CONTENT */
+
+.content {
+    max-width: 950px;
+    margin: auto;
+    padding: 65px 70px;
+}
+
+.page {
+    display: none;
+    animation: fade 0.3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 500;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+    color: #315b80;
+}
+
+p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: #555;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+.subtitle-page {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* Video gallery */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.video-card {
+    background-color: #f3f7fc;
+    border-radius: 10px;
+    padding: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-color: #b7c8d8;
+    background: #272782;
+    color: #d6d6e5;
+}
+
+.video-card:hover p {
+    color: #d6d6e5;
+}
+
+.video-card:hover h3 {
+    color: #ADD8E6;
+}
+
+
+.video-card h3 {
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+
+.video-card p {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Responsive YouTube player */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* TOC */
+.table-of-contents {
+    background: #f7f7f7;
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+}
+
+.table-of-contents h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.table-of-contents ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.table-of-contents li {
+    margin: 8px 0;
+}
+
+.table-of-contents a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.table-of-contents a:hover {
+    text-decoration: underline;
+}
+
+/* TABLEAU */
+/* Conteneur du tableau */ 
+.teaching-table-container { width: 100%; overflow-x: auto; margin: 20px 0; } 
+/* Tableau */ 
+.teaching-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: center; color: #333; } 
+/* Cellules */ 
+.teaching-table th, .teaching-table td { padding: 10px 12px; border-bottom: 1px solid #ddd; } 
+/* En-tête */ 
+.teaching-table thead th { background-color: #f3f4f6; font-weight: 600; border-bottom: 2px solid #bbb; } 
+/* Catégories */ 
+.teaching-table .category { background-color: #dce8f5; color: #23466b; font-weight: 600; text-align: left; padding: 11px 15px; border-top: 2px solid #fff; } 
+/* Survol des lignes */ 
+.teaching-table tbody tr:not(.category-row):hover { background-color: #f7f9fc; } 
+/* Alignement des intitulés de cours */ 
+.teaching-table td:nth-child(2) { text-align: left; } 
+/* Affichage des heures */ 
+.teaching-table .hours { white-space: nowrap; } 
+/* Années */ 
+.teaching-table th:first-child, .teaching-table td:first-child { white-space: nowrap; } 
+/* Adaptation mobile */ 
+@media (max-width: 700px) { .teaching-table { font-size: 0.8rem; } .teaching-table th, .teaching-table td { padding: 8px 6px; } }
+
+/* Défilement fluide */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Évite que le titre soit caché derrière un menu fixe */
+h2[id] {
+    scroll-margin-top: 90px;
+}
+
+
+/* CARDS */
+
+.card {
+    padding: 20px;
+    border: 1px solid #eee;
+    margin: 15px 0;
+    border-radius: 4px;
+    transition: 0.2s;
+    background-color: #f3f7fc;
+}
+
+.card:hover {
+    border-color: #b7c8d8;
+    background: #272782;
+    color: #d6d6e5;
+}
+
+.card:hover p {
+    color: #d6d6e5;
+}
+
+.card:hover h3 {
+    color: #ADD8E6;
+}
+
+.card .date {
+    color: #999;
+    font-size: 13px;
+}
+
+.card-image {
+    float: left;
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    margin-right: 12px; /* Espace entre l'image et le texte */
+    margin-left: -2px; /* Espace entre l'image et le texte */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.photo-copyright {
+    font-size: 9px;
+    color: #999;
+    text-align: right;
+    margin-top: -12px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        flex-direction: column;
+    }
+
+    .card-image {
+        width: 100%;
+        height: 180px;
+    }
+}
+
+
+/* BUTTONS */
+
+.download {
+    display: inline-block;
+    background: #315b80;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.download:hover {
+    background: #203d59;
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 70px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 30px;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .navbar {
+        gap: 15px;
+        position: relative;
+    }
+
+    .content {
+        padding: 35px 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <img
+    src="https://avatars.githubusercontent.com/u/45519236?v=4"
+    class="profile-photo"
+    alt="Yann Teytaut">
+
+    <h2>Yann Teytaut</h2>
+
+    <div class="subtitle">
+        PhD | Teacher & Researcher <br> 
+        Sound · MIR · AI · Ecoacoustics 
+    </div>
+
+    <hr>
+
+    <div class="contact">
+
+        <div>
+            <span>📍</span>
+            Univ. Lille, Lille, France
+        </div>
+
+        <div>
+            <span>✉</span>
+            <a target="_blank" href="mailto:yann.teytaut@univ-lille.fr">
+                Email
+            </a>
+        </div>
+
+        <div>
+            <span>in</span>
+            <a target="_blank" href="https://www.linkedin.com/in/yann-teytaut/">
+                LinkedIn
+            </a>
+        </div>
+
+        <div>
+            <span>◉</span>
+            <a target="_blank" href="https://github.com/yteytaut">
+                GitHub
+            </a>
+        </div>
+
+        <div>
+            <span>🎓</span>
+            <a target="_blank" href="https://scholar.google.com/citations?user=Pjfd9WwAAAAJ&hl=fr">
+                Google Scholar
+            </a>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <button class="active" onclick="showPage('home', this)">
+        Home
+    </button>
+
+    <button onclick="showPage('news', this)">
+        News
+    </button>
+
+
+    <button onclick="showPage('research', this)">
+        Research
+    </button>
+
+    <button onclick="showPage('publications', this)">
+        Publications
+    </button>
+
+    <button onclick="showPage('communications', this)">
+        Communications
+    </button>
+
+    <button onclick="showPage('portfolio', this)">
+        Portfolio
+    </button>
+
+    <button onclick="showPage('teaching', this)">
+        Teaching
+    </button>
+
+    <button onclick="showPage('music', this)">
+        Music
+    </button>
+
+</nav>
+
+
+<div class="content">
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <h1>👋 Welcome to my website!</h1>
+
+    <div class="subtitle-page">
+        Academic website & research profile
+    </div>
+    <hr>
+      <div class="card-image">
+            <img src="data:image/jpeg;base64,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" alt="teytaut">
+      </div>
+
+    <p> 
+        Hello world! 👋 I am <b>Yann Teytaut</b>, a teacher and academic researcher 
+        applying machine/deep learning techniques to the audio domain 
+        from the analysis of voice  to natural soundscapes. <br>
+        I currently work on several research projects while
+        developing teaching activities and academic collaborations.
+        This website provides an overview of my research,
+        publications, communications, teaching experience
+        and personal projects. <br>
+        Feel free to reach out!
+    </p>
+    <hr>
+    <h2>About me</h2>
+
+    <p>
+      I currently work as an <b>Associate Professor</b> at the <a target="_blank" href="https://sciences-technologies.univ-lille.fr/informatique/">Computer Science Department</a> of the <a target="_blank" href="https://sciences-technologies.univ-lille.fr/">University of Lille</a>, carrying out my research in the <a target="_blank" href="https://www.algomus.fr/">Algomus</a> team of the <a target="_blank" href="https://www.cristal.univ-lille.fr/">CRIStAL</a> lab. 
+    </p>
+
+    <p>
+        I hold a Ph.D. in voice processing and computer music from <a target="_blank" href="https://www.ircam.fr/en">Ircam </a>-<a target="_blank" href="https://www.sorbonne-universite.fr/">Sorbonne Université </a> with a research focused on temporal constraints for speech/singing voice alignment and transcription. I then worked as a post-doctoral research fellow in ecoacoustics at the <a target="_blank" href="https://www.mnhn.fr/">Muséum National d’Histoire Naturelle</a> (<a target="_blank" href="https://ear.cnrs.fr/">EAR Team</a>), working on automatic soundscape analysis with semi-supervised/unsupervised learning tools.
+    </p>
+
+    <p>
+        My work interests include a broad range of applications such as voice alignment, symbolic transcription, bioacoustics and ecoacoustics, computational musicology etc.
+    </p>
+
+    <h2>Research interests</h2>
+
+    <p>
+        Music Information Retrieval (MIR) · Ecoacoustics/Soundscapes · Sound Signal Processing · Music Structure · Voice Analysis · Video Game Sound & Music  
+    </p>
+
+    <h2>Latest news</h2>
+    <div class="card">
+        <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E12AQEKLTXfvuLAXg/article-cover_image-shrink_720_1280/B4EaAzrXuKHQAQ-/0/1787573402783?e=1798675200&v=beta&t=ijeeGbuzXxSmVsSBv6tzfcDrLk29LgEC4giLFbjFkg8" style="object-position: 25% center;" alt="pat_thibaud">
+            
+          <div class="photo-copyright">© P. Thibaud</div>
+          </div>  
+  
+        <div class="date">November 2026</div>
+        <h3>🎓 Patrice Thibaud's PhD Defense</h3>
+        <p>
+            <b>Dr. Patrice Tribaud</b> successfully defended his PhD thesis on “<i>Computational Analysis of Expressive Timing in Solo Flute Performances</i>”. A true moment of honor and happiness, as this was my first PhD Thesis co-supervision.
+            <br>
+                  ➔ Visit <a target="_blank" href="https://cv.hal.science/patrice-thibaud">🌐 Patrice's academic homepage</a> or (re)watch <a target="_blank" href="https://www.youtube.com/live/Myctx7RLuy0">👨‍🎓 Patrice's defense</a> 
+        </p>
+    </div>
+    
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E22AQFW0AjCOaNZOg/feedshare-shrink_1280/B4EaCrH5XnH8AM-/0/1789577369442?e=1798675200&v=beta&t=Q84wglYl5U_B5Tn4O9u8kV1mtToMJoILBpSPztQYmy0" style="object-position: 50% center;" alt="wdmtua_vgm">
+            
+          <div class="photo-copyright">© Univ. Liège</div>
+          </div>  
+  
+        <div class="date">September 2026</div>
+        <h3>🎮 What does Video Game Music tells us about Music?</h3>
+        <p>
+            It was my greatest honor to introduce for the first time the ANR Soundscape TrAnsformations for Game Environments (STAGE ANR-26-CE33-3190-01) and its ambitions during the international symposium <i>"What does Video Game Music tells us about Music?"</i> at the University of Liège.  🎮🎶🎧🏞️  
+        </p>
+    </div>
+    
+      <div class="card">
+        <div class="card-image">
+            <img src="https://www.publicbooks.org/wp-content/uploads/2018/05/zelda-1000x600.jpg" style="object-position: 70% center;" alt="game_envs">
+            
+          <div class="photo-copyright">© Nintendo</div>
+          </div>   
+        
+    <div class="date">September 2026</div>
+        <h3>🚀 ANR JCJC "STAGE" - Soundscape TrAnsformations for Game Environments </h3>
+        <p>
+            I am more than happy to share that my project <b>STAGE</b> — <i>Soundscape TrAnsformations for Game Environments</i> — has been selected for funding by the ANR, JCJC (Young Researcher) program.
+
+    </div>
+    
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="https://besjournals.onlinelibrary.wiley.com/cms/asset/12dbcacf-75a8-465b-8ff1-d929167aa08d/mee370369-fig-0009-m.jpg" style="object-position: 80% center;" alt="cei">
+            
+          <div class="photo-copyright">© Y. Teytaut</div>
+          </div>
+    
+        <div class="date">August 2026</div>
+        <h3>🥳 New Publication! Constrative Ecoacoustic Indices - MEE</h3>
+        <p>
+          Our paper on <a target="_blank" href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70369">large-scale and global characterization of soundscapes</a> via the definition of novel <b>Constrative Ecoacoustic Indices (CEI)</b> is now published in the journal Methods in Ecology and Evolution (MEE). Companion site: <a target="_blank" href="https://github.com/ear-team/cei_package">https://github.com/ear-team/cei_package</a>
+
+        </p>
+    </div>
+    
+    
+      <div class="card">
+          <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E22AQG3AvqvIH_Rfg/feedshare-shrink_1280/B4EZ7ffFOVKEAY-/0/1781865928134?e=1798675200&v=beta&t=zx8bfkexX9Ng5mTWluxpfEiZr7aFJfZ2JIS-51AwdKY" style="object-position: 22.5% center;" alt="jim2026">
+          <div class="photo-copyright">© S. Bastien/EuraCreative</div>
+          </div>
+
+      
+        <div class="date">June 2026</div>
+        <h3>🎵 Journées d'Informatique Musicale 2026</h3>
+        <p>
+          C'était un réel plaisir d'organiser et d'accueillir les Journées d'Informatique Musicale (JIM) 2026 à Lille au laboratoire <a target="_blank" href="https://www.cristal.univ-lille.fr/">CRIStAL</a> et à <a target="_blank" href="https://www.linkedin.com/company/euracreative/">EuraCreative (Plaine Images)</a> avec le soutien de l'<a target="_blank" href="http://www.afim-asso.org/spip.php?article1">Association francophone d'informatique musicale (AFIM)</a>. 💻🎵
+        <br>
+        ➔ <a target="_blank" href="https://jim2026.sciencesconf.org/">🌐 Site officiel</a> et <a target="_blank" href="https://hal.science/hal-05655272/document">📝 Actes de conférences </a> des JIM 2026.
+
+        </p>
+    </div>
+    
+      <div class="card">
+        <div class="card-image">
+            <img src="https://media.gettyimages.com/id/2151256716/es/foto/madrid-spain-facade-of-the-faculty-of-computer-science-of-the-complutense-university-of-madrid.jpg?s=594x594&w=gi&k=20&c=GraLP7ZJ78WhmzrZp54X0khkyh-Ew8JeASZeURUg9bE=" style="object-position: 10% center;" alt="ucm">
+            
+          <div class="photo-copyright">© UCM</div>
+          </div>   
+        
+    <div class="date">May 2026</div>
+        <h3>🇪🇸 Erasmus+ Teaching Mobility - Facultad de Informática, UCM, Madrid
+ </h3>
+        <p>
+            I had the amazing opportunity to benefit from an <i>Erasmus+ Teaching Mobility</i> allowing me to visit for 2 weeks researchers and students at the <a target="_blank" href="https://informatica.ucm.es/">Faculty of Computer Science</a> from the <i>Universidad Complutense de Madrid (UCM)</i>. Very valuable memories — seminars, talks about computer music, student projects on adaptive game music, and enjoying Madrid.
+        </p>
+    </div>
+    
+    
+    <h2>Curriculum Vitae</h2>
+
+    <p>
+        Download my academic CV.
+    </p>
+
+    <a target="_blank" href="placeholder_cv.pdf" class="download" download>
+      ⤵️ Download CV
+    </a>
+
+</section>
+
+
+<!-- NEWS -->
+
+<section id="news" class="page">
+    <h1>News 🎉</h1>
+
+    <div class="subtitle-page">
+        Recent updates regarding research outcomes, conference attendance, and more
+    </div>
+
+    <hr>
+
+    <h2>2026</h2>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E12AQEKLTXfvuLAXg/article-cover_image-shrink_720_1280/B4EaAzrXuKHQAQ-/0/1787573402783?e=1798675200&v=beta&t=ijeeGbuzXxSmVsSBv6tzfcDrLk29LgEC4giLFbjFkg8" style="object-position: 25% center;" alt="pat_thibaud">
+          <div class="photo-copyright">© P. Thibaud</div>
+          </div>  
+  
+        <div class="date">November 2026</div>
+        <h3>🎓 Patrice Thibaud's PhD Defense</h3>
+        <p>
+            <b>Dr. Patrice Tribaud</b> successfully defended his PhD thesis on “<i>Computational Analysis of Expressive Timing in Solo Flute Performances</i>”. A true moment of honor and happiness, as this was my first PhD Thesis co-supervision.  
+        </p>
+        <br>
+        <p>
+        In his thesis, Patrice investigated expressive micro-timing in musical performance, focusing on the subtle temporal variations that contribute to musical expressivity, with particular emphasis on the solo flute repertoire. He created two original annotated datasets covering Telemann's <i>Twelve Fantasias for solo flute</i>, as well as Debussy's <i>Syrinx</i> and Varèse's <i>Density 21.5</i>. He developed and compared several score-to-audio and audio-to-audio alignment strategies, including harmonic models specifically designed for the flute and a novel late-fusion approach based on multiple transfer coherence. Finally, Patrice analysed expressive timing patterns through new onset-interval-based metrics, revealing systematic temporal asymmetries through which performers emphasize metrical structures, rhythmic groupings, interwoven melodic lines and implicit polyphony. His work provides new insights into expressive musical performance and opens perspectives towards multimodal analysis incorporating breathing patterns and extended instrumental techniques.
+        </p>
+        <p>
+        🌐 Visit <a target="_blank" href="https://cv.hal.science/patrice-thibaud"> Patrice's academic homepage</a> <br>
+        👨‍🎓 (Re-)Watch <a target="_blank" href="https://www.youtube.com/live/Myctx7RLuy0"> Patrice's defense</a> 
+        </p>
+    </div>
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E22AQFW0AjCOaNZOg/feedshare-shrink_1280/B4EaCrH5XnH8AM-/0/1789577369442?e=1798675200&v=beta&t=Q84wglYl5U_B5Tn4O9u8kV1mtToMJoILBpSPztQYmy0" style="object-position: 50% center;" alt="wdmtua_vgm">
+          <div class="photo-copyright">© Univ. Liège</div>
+          </div>  
+  
+        <div class="date">September 2026</div>
+        <h3>🎮 What does Video Game Music tells us about Music?</h3>
+        <p>
+            It was my greatest honor to introduce for the first time the ANR Soundscape TrAnsformations for Game Environments (STAGE ANR-26-CE33-3190-01) and its ambitions during the international symposium <i>"What does Video Game Music tells us about Music?"</i> at the University of Liège.  🎮🎶🎧🏞️  
+        </p>
+        
+        <p>
+        Not only had I the opportunity to reflect on the thin line between "ambient music" and "soundscape" and on the actual difficulty of clearly defining what a "soundscape" is across various fields (sound design, musicology, ecoacoustics, etc.), but I also could listen to fascinating talks while meeting passionate and inspiring ludomusicology-driven people.
+
+        <br>
+My warmest thanks to the organization team — Björn-Olav DOZO, Christophe PIRENNE, Jérémy MICHOT, Fanny BARNABE et Fanny REBILLARD — and congratulations to all of the other participants! 👏
+        </p>
+    </div>
+    
+      <div class="card">
+        <div class="card-image">
+            <img src="https://www.publicbooks.org/wp-content/uploads/2018/05/zelda-1000x600.jpg" style="object-position: 70% center;" alt="game_envs">
+          <div class="photo-copyright">© Nintendo</div>
+          </div>  
+          
+        <div class="date">September 2026</div>
+        <h3>🚀 ANR JCJC "STAGE" - Soundscape TrAnsformations for Game Environments </h3>
+        <p>
+            I am more than happy to share that my project <b>STAGE</b> — <i>Soundscape TrAnsformations for Game Environments</i> — has been selected for funding by the ANR, JCJC (Young Researcher) program.
+      <br> <br>
+      Not only will STAGE bring together distant fields such as ecoacoustics, human-computer interaction (HCI), virtual environments, and ludomusicology, but will also aspire to develop new tools for the ecologically-informed transformation of virtual soundscapes, while raising awareness on the appreciation and preservation of natural soundscapes.
+        </p>
+    </div>
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="https://besjournals.onlinelibrary.wiley.com/cms/asset/12dbcacf-75a8-465b-8ff1-d929167aa08d/mee370369-fig-0009-m.jpg" style="object-position: 80% center;" alt="cei">
+            
+          <div class="photo-copyright">© Y. Teytaut</div>
+          </div>
+    
+        <div class="date">August 2026</div>
+        <h3>🥳 New Publication! Constrative Ecoacoustic Indices - MEE</h3>
+        <p>
+          Our paper on <a target="_blank" href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70369">large-scale and global characterization of soundscapes</a> via the definition of novel <b>Constrative Ecoacoustic Indices (CEI)</b> is now published in the journal Methods in Ecology and Evolution (MEE). 
+        <br>  <br>  
+        Building upon CLAP model, we defined novel CEI indicating the prevalence of biophony, geophony, anthropophony, and technophony in soundscapes. These CEI are reproducible, bounded, independent of any case study, taxa-agnostic, and interpretable for ecoacousticians. They can, therefore, be used in a wide variety of contexts without fine-tuning. Tests on 9-month recordings on 20 tropical (Ecuador) and temperate (France) sites covering an anthropic gradient from protected forests to urban cities, showed a high agreement between our CEI and manual annotations (r: 0.85), and revealed clear soundscape patterns associated with human population density. It thus suggests that our CEI provide a robust and flexible tool for ecoacoustic analysis and soundscape characterization.
+
+        <br> 
+        <br> 
+        🤝 Companion github page with codes/notebook to easily extract CEI: <a target="_blank" href="https://github.com/ear-team/cei_package">https://github.com/ear-team/cei_package</a>
+
+        </p>
+    </div>
+    
+      <div class="card">
+          <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E22AQG3AvqvIH_Rfg/feedshare-shrink_1280/B4EZ7ffFOVKEAY-/0/1781865928134?e=1798675200&v=beta&t=zx8bfkexX9Ng5mTWluxpfEiZr7aFJfZ2JIS-51AwdKY" style="object-position: 22.5% center;" alt="jim2026">
+          <div class="photo-copyright">© S. Bastien/EuraCreative</div>
+          </div>
+
+      
+        <div class="date">June 2026</div>
+        <h3>🎵 Journées d'Informatique Musicale 2026</h3>
+        <p>
+          C'était un réel plaisir d'organiser et d'accueillir les Journées d'Informatique Musicale (JIM) 2026 à Lille au laboratoire <a target="_blank" href="https://www.cristal.univ-lille.fr/">CRIStAL</a> et à <a target="_blank" href="https://www.linkedin.com/company/euracreative/">EuraCreative (Plaine Images)</a> avec le soutien de l'<a target="_blank" href="http://www.afim-asso.org/spip.php?article1">Association francophone d'informatique musicale (AFIM)</a>. 💻🎵
+        <br>  
+        <br>
+        Les JIM 2026, c'était :
+        <br>
+          ➔ 2 conférencières invitées, <a target="_blank" href="https://www.labri.fr/perso/myriam/">Myriam Desainte-Catherine</a> (Univ. Bordeaux) et <a target="_blank" href="https://rachelbittner.weebly.com/">Rachel Bittner</a> (Spotify) ;
+        <br>
+          ➔ 23 communications scientifiques et 8 oeuvres musicales sélectionnées ;
+        <br>
+          ➔ 7 sessions thématiques : Interfaces, gestes, création ; IA, interfaces ; Ethique, sociologie et collaboration ; Histoire, musicologie ; Musicologie, interprétation ; Analyse, synchronisation ; Génération spatialisation.
+        <br>
+          ➔ 1 journée « IA & Musique, Recherche, Artistes et Entreprises » inscrite dans le programme du festival Hauts-de-France <a target="_blank" href="https://ia-avecnous.fr/">« L’IA avec Nous » </a> ;
+        <br>
+          ➔ 1 programme social et musical : concert à <a target="_blank" href="https://www.facebook.com/lamalterie/">La Malterie</a>, soirée <a target="_blank" href="https://fr.wikipedia.org/wiki/Instrument_de_musique_m%C3%A9canique">musique mécanique</a>, audition-démonstration d'étudiant·es du <a target="_blank" href="https://formation.univ-lille.fr/fr/offre-de-formation/master-lmd-XB/master-arts-MG002585/musicologies-et-creations-musicales-contemporaines-MX115804.html">Master « Musicologies et créations musicales contemporaines »</a>.
+        <br>
+        <br>
+
+          Merci infiniment à l'AFIM et à tou·tes les participant·es pour leur confiance et leur contribution à cette réussite.
+          </p>
+
+        🌐 <a target="_blank" href="https://jim2026.sciencesconf.org/">Site officiel des JIM 2026</a>
+        <br> 
+        📝 <a target="_blank" href="https://hal.science/hal-05655272/document">Actes des Journées d’Informatique Musicale 2026</a>
+
+        </p>
+    </div>
+    
+      <div class="card">
+        <div class="card-image">
+            <img src="https://media.gettyimages.com/id/2151256716/es/foto/madrid-spain-facade-of-the-faculty-of-computer-science-of-the-complutense-university-of-madrid.jpg?s=594x594&w=gi&k=20&c=GraLP7ZJ78WhmzrZp54X0khkyh-Ew8JeASZeURUg9bE=" style="object-position: 10% center;" alt="ucm">
+            
+          <div class="photo-copyright">© UCM</div>
+          </div>   
+        
+    <div class="date">May 2026</div>
+        <h3>🇪🇸 Erasmus+ Teaching Mobility - Facultad de Informática, UCM, Madrid
+ </h3>
+        <p>
+            I had the amazing opportunity to benefit from an <i>Erasmus+ Teaching Mobility</i> allowing me to visit for 2 weeks researchers and students at the <a target="_blank" href="https://informatica.ucm.es/">Faculty of Computer Science</a> from the <i>Universidad Complutense de Madrid (UCM)</i>. Very valuable memories — seminars, talks about computer music, student projects on adaptive game music, and enjoying Madrid.
+        </p>
+    </div>
+    
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research" class="page">
+
+    <h1>Research 🔎</h1>
+
+    <div class="subtitle-page">
+        Research interests, projects and collaborations
+    </div>
+    <hr>
+
+    <h2>Research domains</h2>
+
+    <p>
+        My research explores several interconnected themes
+        and academic questions.
+    </p>
+
+    <div class="card">
+      <div class="card-image">
+            <img src="https://media.licdn.com/dms/image/v2/D4E16AQFkLbm2smyztQ/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1698258388851?e=1798675200&v=beta&t=_AtGtClZSUZr5x79Bae71hX0BhQjduK0LjOVUcekVho" alt="ecoacoustics">
+          <div class="photo-copyright">© S. Haupert/MNHN</div>
+          </div>
+    
+        <h3>Ecoacoustics, sound ecology, soundscape analysis</h3>
+        <p>
+                  ➔ Long-term Passive Acoustic Monitoring (PAM) based on field recording <br> 
+                  ➔ Artificial intelligence for automatic, large-scale soundscape analysis <br> 
+                  ➔ Creation of new acoustic indices: Contrastive Ecoacoustic Indices (CEI) <br> 
+                  ➔ Soundscape transformation for sound design and game environments <br> 
+        </p>
+    </div>
+        
+    <div class="card">
+          <div class="card-image">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Circumplex_model_of_emotion.svg/960px-Circumplex_model_of_emotion.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230607155726" alt="auditory_prefs">
+          <div class="photo-copyright">© MrAnmol/Wikimedia</div>
+          </div>
+    
+        <h3>Sensory health, auditory preferences, environmental soundscapes </h3>
+        <p>                 
+                ➔ Environment &amp hearing sensitivity: relative impact of urban and rural soundscapes.  <br> 
+                ➔  Noise pollution and human activity (technophony), preservation of natural soundscapes    
+                ➔ Russel's circumplex model of affect applied to natural sound events  <br>               
+                ➔  Individualized soundscapes for improving the daily life of non-verbal children with autism / relaxing adults with neurodevelopmental disorders <br>  
+        </p>
+    </div>  
+
+    <div class="card">
+          <div class="card-image">
+            <img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs11042-013-1761-9/MediaObjects/11042_2013_1761_Fig7_HTML.gif" alt="music_structure">
+          <div class="photo-copyright">© Jun, Rho & Hwang/Springer</div>
+          </div>
+          
+        <h3>Music structure, audio similarity</h3>
+        <p>
+                  ➔ Structure and similarity: similarity matrices, Dynamic Time Warping...  <br>
+                  ➔ Multi-scale and multi-dimensional analysis of symbolic and audio structures<br>
+                  ➔ Looping structure in video game music: corpus analysis and annotation <br>
+                  ➔ Automatic segmentation, detection of repetitions, loops, and musical variations <br> 
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="https://www.stms-lab.fr/media/uploads/STMS/evenements/thumbs/image_site_soutenance.jpg/image_site_soutenance-894x484.jpg" style="object-position: 10% center;" alt="melisma_alignment">
+          <div class="photo-copyright">© Y. Teytaut</div>
+          </div>
+        <h3>Audio and voice alignment</h3>
+        <p>                  
+                ➔ Multimodal research: music (accompaniments), lyrics/texts, notes, voice etc.  <br> 
+                  ➔ Symbols-to-audio synchronization, karaoke-alike generation <br> 
+                  ➔ Temporal contraints for Connectionist Temporal Classification (CTC)-based alignment <br> 
+                  ➔ Applications to voice analysis, concatenative synthesis, audio segmentation <br> 
+        </p>
+    </div>
+    
+    <div class="card">
+        <div class="card-image">
+            <img src="https://voix-lyon2024.fr/wp-content/uploads/2024/05/bandeau-ok.jpg" style="object-position: 80% center;" alt="comp_musicoloy">
+          <div class="photo-copyright">© Univ. Lyon 2</div>
+        </div>
+        <h3>Computational musicology</h3>
+        <p>
+                  ➔ Deep learning pipeline for automatic annotation towards musicological analyses <br> 
+                  ➔ Performance analysis (ex. timing deviation) for singing voice and solo flute repertoire <br> 
+                  ➔ Music listening and perception, experimental studies with participants, statistics <br> 
+                  ➔ Collaborative works on free jazz improvisation, <i>Chanson française</i>, pop songs and rap. <br> 
+        </p>
+    </div>
+    
+      <div class="card">
+          <div class="card-image">
+            <img src="https://www.radiofrance.fr/pikapi/images/12d334dc-4278-4f91-a4c4-6e618c331616/2048" alt="videogamemusic">
+          <div class="photo-copyright">© France Musique</div>
+          </div>
+    
+        <h3>Video Game Music</h3>
+        <p>
+                  ➔ Ludomusicology, analysis of the specificities of game music <br>
+                  ➔ Notions of <i>"soundscape"</i> and <i>"ambient music"</i> in video game context <br> 
+                  ➔ Interfaces for sound designers and composers compatible with game engines  <br> 
+                  ➔ Related topics: seamless loop, music to image, gamers/non-gamers perception  <br>
+        </p>
+    </div>
+
+    <h2>Current projects and ongoing collaborations </h2>
+    
+    <p>
+      I am able to explore the above-mentioned research themes by being involved in several funded research projects that I hereby detail. In particular, I coordinate the ANR JCJC <b>STAGE</b>.
+    </p>
+
+    <div class="card">
+        <div class="date">2027 – 2031</div>
+        <h3>ANR-26-CE33-3190-01 JCJC STAGE (PI: Y. Teytaut)</h3>
+        <p>
+          <b>STAGE</b> (<i>Soundscape TrAnsformations for Game Environments</i>) is an ANR-funded JCJC (Young Researcher) project exploring the intersection of ecoacoustics, human-computer interaction (HCI), virtual environments, and ludomusicology. It aims to develop innovative tools for the ecologically-informed transformation of virtual soundscapes, while raising awareness of the appreciation and preservation of natural soundscapes. 
+        </p>
+    
+        <p>
+        <a target="_blank" href="https://www.linkedin.com/company/146593426/admin/dashboard/">➡️ Learn more about this project</a>
+        </p>
+    </div>
+    
+    <!-- Later: FIJBR -->
+
+
+    <div class="card">
+        <div class="date">2025–2029</div>
+        <h3>ANR-25-CE38-7645 MusiScale (PI: F. Levé) </h3>
+        <p>
+            <b>MusiScale</b> (<i>Multi-scale Structure of Music</i>) is an ANR-funded research project aiming to develop computational methods and software tools for analyzing the multi-scale structure of musical data, from raw audio signals to symbolic scores. It focuses on identifying similarities and relationships between musical elements across different structural levels, enabling the reconstruction of complete musical pieces and the creation of new variations. The project brings together expertise in computer science, music information retrieval, and musicology.
+        </p>
+        
+        <p>
+        <a target="_blank" href="https://home.mis.u-picardie.fr/~musiscale/index.php">➡️ Learn more about this project</a>
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="date">2023–2028</div>
+        <h3>ANR-22-CE34-0019 EARSCAPE (PI: P. Balaresque) </h3>
+        <p>
+            <b>EARSCAPE</b> (<i>Acoustic Environmental and Individual Factors Shaping Human Hearing Sensitivity</i>) is an ANR-funded research project investigating how acoustic environments, particularly anthropogenic noise, and individual factors influence human hearing sensitivity. Combining ecoacoustics, auditory physiology, population genetics, anthropology, and artificial intelligence, the project aims to understand how urban and rural soundscapes shape auditory perception across different populations. It also explores the development of computational methods for soundscape analysis and decomposition.
+        </p>
+        
+        <p>
+        <a target="_blank" href="https://crbe.cnrs.fr/en/video-laudition-dans-tous-ses-etats/">➡️ Learn more about this project</a>
+        </p>
+    </div>
+
+</section>
+
+
+<!-- PUBLICATIONS -->
+
+<section id="publications" class="page">
+
+    <h1>Publications 📚</h1>
+
+    <div class="subtitle-page">
+        Scientific articles and research outputs listed by applicative domains.
+        <br>
+        You can also access to my Scholar Page <a target="_blank" href="https://scholar.google.com/citations?hl=fr&user=Pjfd9WwAAAAJ&view_op=list_works&sortby=pubdate">here</a>
+    </div>
+    <hr>
+    
+    <nav class="table-of-contents"> 
+    <ul> 
+    <b>Navigate to your domain of interest:</b>
+    <li><a href="#audio-alignment">Audio alignment</a></li> 
+    <li><a href="#conference-proceedings">Conference Proceedings</a></li>
+    <li><a href="#computational-musicology">Computational Musicology</a></li> 
+    <li><a href="#ecoacoustics">Ecoacoutics & Soundscape Analysis</a></li> 
+    <li><a href="#voice-analysis">Voice Analysis</a></li> </ul> 
+    </nav>
+    
+    
+  <h2 id="audio-alignment"> Audio Alignment </h2>
+  
+    <div class="card"> <div class="date">2026</div> <h3>Soft Late-Fusion Alignment and Pattern-Based Performance Analysis of Early 20th-Century Solo Flute Music</h3> <p> P Thibaud, L Bigo, M Giraud, <b>Y Teytaut</b> (2026).<br> ISMIR. </p> <a target="_blank" href="https://hal.science/hal-05690528v1/file/2026-ismir-soft-late-fusion-pattern-based-performance.pdf">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2025</div> <h3>When Voices Interleave: Timing Deviations in Six Performances of Telemann's Fantasias for Solo Flute</h3> <p> P Thibaud, M Giraud, <b>Y Teytaut</b> (2025).<br> International Society for Music Information Retrieval Conference (ISMIR 2025). </p> <a target="_blank" href="https://hal.science/hal-05102415v1/file/Telemann_ISMIR_%202025.pdf">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2024</div> <h3>On strategies to exploit dependencies between singing voice alignment and separation</h3> <p> T Nguyen, <b>Y Teytaut</b>, A Roebel (2024).<br> 2024 32nd European Signal Processing Conference (EUSIPCO), 366-370. </p> <a target="_blank" href="https://www.eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000366.pdf">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2023</div> <h3>On temporal constraints for deep neural voice alignment</h3> <p> <b>Y Teytaut</b> (2023).<br> PhD Thesis. Sorbonne Université. </p> <a target="_blank" href="https://theses.hal.science/tel-04229423/file/TEYTAUT_Yann_these_2023.pdf">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2023</div> <h3>A linear memory CTC-based algorithm for text-to-voice alignment of very long audio recordings</h3> <p> G Doras, <b>Y Teytaut</b>, A Roebel (2023).<br> Applied Sciences, 13 (3), 1854. </p> <a target="_blank" href="https://www.mdpi.com/2076-3417/13/3/1854">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2022</div> <h3>A study on constraining Connectionist Temporal Classification for temporal audio alignment</h3> <p> <b>Y Teytaut</b>, B Bouvier, A Roebel (2022).<br> Proc. Interspeech 2022, 5015-5019. </p> <a target="_blank" href="https://hal.science/hal-03976279/document">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2021</div> <h3>Phoneme-to-audio alignment with recurrent neural networks for speaking and singing voice</h3> <p> <b>Y Teytaut</b>, A Roebel (2021).<br> Proceedings of Interspeech 2021, 61-65. </p> <a target="_blank" href="https://hal.science/hal-03552964/file/1676anav.pdf">➡️ Read publication</a> </div>
+    
+    <h2 id="conference-proceedings"> Conference Proceedings </h2>
+
+    <div class="card"> <div class="date">2026</div> <h3>Actes des Journées d'Informatique Musicale 2026</h3> <p> <b>Y Teytaut</b>, M Keller, F Berthaut, J Fernandes, K Déguernel (2026).<br> Journées d'Informatique Musicale 2026. </p> <a target="_blank" href="https://hal.science/hal-05655272/document">➡️ Read publication</a> </div>
+    
+    <h2 id="ecoacoustics">Ecoacoustics & Soundscape Analysis</h2>
+
+    <div class="card"> <div class="date">2026</div> <h3>Contrastive ecoacoustic indices: Large-scale global soundscape characterization with contrastive inference</h3> <p> <b>Y Teytaut</b>, S Haupert, L Dubois, L Chochard, F Azémar, ÁG Guevara (2026).<br> Methods in Ecology and Evolution, 17 (9), 2663-2682. </p> <a target="_blank" href="https://besjournals.onlinelibrary.wiley.com/doi/pdf/10.1111/2041-210x.70369">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2025</div> <h3>Introducing evascape, a model-based soundscape assembler: impact of background sounds on biodiversity monitoring with ecoacoustic indices</h3> <p> F Grindefor, C Lorenzi, <b>Y Teytaut</b>, S Haupert, J Sueur (2025).<br> Ecological Indicators, 178, 113882. </p> <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S1470160X2500812X">➡️ Read publication</a> </div>
+      
+  <h2 id="computational-musicology"> Computational Musicology </h2>
+
+    <div class="card"> <div class="date">2025</div> <h3>Disaffiliative humor in improvised musical interactions: an experimental study</h3> <p> C Canonne, <b>Y Teytaut</b> (2025).<br> Humor, 38 (2), 259-281. </p> <a target="_blank" href="https://hal.science/hal-04991239/document">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2024</div> <h3>A Deep Learning-Based Pipeline for the Musical Analysis of the Voice</h3> <p> C Chabot-Canet, A Petit, A Roebel, <b>Y Teytaut</b> (2024).<br> Nouvelles perspectives d'analyse musicale de la voix. </p> <a target="_blank" href="https://hal.science/hal-04861609/">➡️ Read publication</a> </div>
+
+    <div class="card"> <div class="date">2023</div> <h3>A musicological pipeline for singing voice style analysis with neural voice processing and alignment</h3> <p> <b>Y Teytaut</b>, A Petit, C Chabot-Canet, A Roebel (2023).<br> Journées d'Informatique Musicale (JIM 2023). </p> <a target="_blank" href="https://shs.hal.science/halshs-04812738/file/7_1_TEYTAUT_ET_AL.pdf">➡️ Read publication</a> </div>
+    
+    <h2 id="voice-analysis">Voice Analysis</h2>
+
+    <div class="card"> <div class="date">2022</div> <h3>Production strategies of vocal attitudes</h3> <p> L Salais, P Arias, C Le Moine, V Rosi, <b>Y Teytaut</b>, N Obin, A Roebel (2022).<br> Interspeech 2022, 4985-4989. </p> <a target="_blank" href="https://hal.science/hal-03881495/file/Production_Strategies_of_Vocal_Attitudes_IS.pdf">➡️ Read publication</a> </div>
+
+</section>
+
+
+<!-- COMMUNICATIONS -->
+
+<section id="communications" class="page">
+
+    <h1>Communications 📢</h1>
+
+    <div class="subtitle-page">
+        Conferences, seminars and academic presentations accessible online
+    </div>
+    <hr>
+
+<div class="video-grid">
+
+      <!-- Video 1 -->
+      <div class="video-card">
+      <div class="video-container">
+          <iframe
+              src="https://www.youtube.com/embed/SmOOr4k_VKY"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Colloque Ecoacoustique/Electroacoustique"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+          </iframe>
+      </div>
+
+          <h3>[2025] Colloque Ecoacoustique / Electroacoustique - 🇫🇷</h3>
+          <p>
+              Presentation of the new Contrastive Ecoacoustic Indices (CEI) developed during my post-doc at the MNHN.
+          </p>
+      </div>
+      
+    <!-- Video 1 -->
+    <div class="video-card">
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/bVpouCWw354"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="ARS DL Pipeline for Voice Analysis"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+        <h3>[2024] Colloque "Nouvelles Perspectives d’analyse musicale de la voix" - 🇫🇷/🇬🇧</h3>
+        <p>
+            Session of the end of the ARS project: A Deep Learning-Based Pipeline for the Musical Analysis of the Voice.  
+        </p>
+    </div>
+    
+    <!-- Video 1 -->
+    <div class="video-card">
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/h2hfg8jr5mI"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Thesis Summary"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+        <h3>[2023] Thesis Summary in 1'30" - 🇬🇧</h3>
+        <p>
+            A short overview of my PhD research, its objectives
+            and main contributions.
+        </p>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="video-card">
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/O5RWUl_vZ9M?vq=hd1080"
+                title="Full PhD Defense"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h3>[2023] Full PhD Defense - 🇬🇧</h3>
+        <p>
+            Complete PhD defense, including the oral presentation
+            and questions from the jury.
+        </p>
+    </div>
+    
+    <!-- Video 2 -->
+    <div class="video-card">
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/O2YDl_zsb4Q?vq=hd1080"
+                title="Seminaire de STMS"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h3>[2022] Seminaire de STMS - 🇫🇷 </h3>
+        <p>
+            Co-presentation of research uptates with Clément Le Moine-Veillon of our personnal and collaborative Ph.D. works.
+        </p>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="video-card">
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/wuP6Mlpr0uE?vq=hd1080"
+                title="Interspeech 2021"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h3>[2021] Interspeech 2021 - 🇬🇧</h3>
+        <p>
+            Presentation in Brno, Czech Republic, of my paper <i>“Phoneme-to-audio alignment with recurrent neural networks for speaking and singing voice.”</i>
+        </p>
+    </div>
+    
+    <!-- Video 2 -->
+    <div class="video-card">
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/CjJxixXg7mw?vq=hd1080"
+                title="Seminaire de STMS -"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h3>[2020] Lycée Louis Barthou (Pau) - 🇫🇷</h3>
+        <p>
+            All-audience conference on the use of probabilities for automatic musical accompaniment, or score following.
+        </p>
+    </div>
+    
+
+</div>
+
+</section>
+
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio" class="page">
+
+    <h1>Portfolio 📝</h1>
+
+    <div class="subtitle-page">
+        Academic training and work experiences
+        <!-- Academic responsibilities, scientific expertise,
+        institutional activities and professional engagements. -->
+    </div>
+    <hr>
+    
+
+
+    <h2> 👨‍💻 Work experience </h2>
+      
+    <ul>
+    <li> <b>Associate Professor</b> , <a target="_blank" href="https://sciences-technologies.univ-lille.fr/">Univ. Lille</a>, 2024–... </li>
+    <i> Teaching and the <a target="_blank" href="https://sciences-technologies.univ-lille.fr/informatique/">Computer Science Department</a> and carrying out my research in the <a target="_blank" href="https://www.algomus.fr/">Algomus</a> team of the <a target="_blank" href="https://www.cristal.univ-lille.fr/">CRIStAL</a> lab. </i>
+
+      <li> <b>[Post-Doc] Ecoacoustician Research Fellow</b>, <a target="_blank" href="https://www.mnhn.fr/">MNHN</a>, 2023–2024 </li>
+      <i> Deep learning applied to automatic soundscape analysis. </i>
+      
+      <li> <b>PhD Candidate</b>, <a target="_blank" href="https://www.ircam.fr/">Ircam</a>, 2021–2023 </li>
+      <i> Deep learning applied to voice alignment and processing. </i>
+      
+      <li> <b>Music Research Resident</b>, <a target="_blank" href="https://www.antescofo.com/en/">Ante𝄞cofo</a>, 2019–2020 </li> 
+      <i> Real-time musical activity detection in audio performances for robust score following. </i>
+      </ul>
+
+    <h2>🧑‍🎓 Education </h2>
+
+      <ul>
+      <li> <b>Ph.D.</b> in <i>Music Informatics</i>, <a target="_blank" href="https://www.atiam.ircam.fr/">Ircam</a>-<a target="_blank" href="https://www.sorbonne-universite.fr/">Sorbonne Université</a>, 2023 </li>
+      <li> <b>M.Res.</b> in <i>Acoustics, Signal processing and Informatics Applied to Music (ATIAM)</i>, <a target="_blank" href="https://www.sorbonne-universite.fr/">Sorbonne Université</a>, 2019 </li>
+      <li> <b>M.Eng.</b> in <i>Optical computing and image processing</i>, <a target="_blank" href="https://www.institutoptique.fr/">Institut d’Optique Graduate School</a>, 2018 </li>
+      <li> <b>M.Sc.</b> in <i>Computer science for image and sound</i>, <a target="_blank" href="https://www.u-bordeaux.fr/">Bordeaux Université</a>, 2018. </li>
+      </ul>
+
+  <h2> 💼 Undergraduate internships  </h2>
+
+      <ul>
+      <li> <b>Software Engineer</b>, <a target="_blank" href="https://www.thermofisher.com/es/es/home.html">Thermo Fisher Scientific</a>, 2018 (6-month internship) </li>
+      <i> Human-in-the-loop UX and UI developement in C++ for the “Animation Director” tool in Avizo. </i>
+      
+      <li> <b>Image Processing Engineer</b>, <a target="_blank" href="https://www.thaiglass.co.th/en/index2.php">Thaï Glass Industry</a>, 2017 (4-month internship) </li>
+      <i> Image processing for automatic quality control on a large-scale production of glass bottles. </i>
+      
+      <li> <b>Optical Design Engineer</b>, <a target="_blank" href="https://www.omp.eu/">Observatoire Midi-Pyrénées</a>, 2016 (2-month internship) </li>
+      <i> Assistance in optical, thermal and mechanical design of the spectropolarimeter Neo-Narval. </i> 
+      </ul>
+
+  <h2> 🫱🏻‍🫲🏽 Volunteerism </h2>
+
+      <ul>
+      <li> <b>Tutor / Mentoring engagement</b>, <a target="_blank" href="https://zupdeco.org/">ZUPdeCO</a>, 2015–2016 </li>
+      </ul>
+
+</section>
+
+
+<!-- TEACHING -->
+
+<section id="teaching" class="page">
+
+    <h1>Teaching 👨‍🏫</h1>
+
+    <div class="subtitle-page">
+        Teaching experience, courses and pedagogical activities
+    </div>
+    <hr>
+    
+    <p>
+    During my PhD, I worked as a part-time lecturer, teaching primarily computer science-oriented courses at both undergraduate (Licence) and Master's levels. I taught two distinct student populations: students enrolled at Sorbonne Université (SU) and engineering students at Polytech Sorbonne (PS). During the COVID-19 pandemic, I successfully adapted my teaching materials and methods to both in-person and remote teaching formats. I also delivered two seminars at SCAI (Sorbonne Cluster for Artificial Intelligence) as part of the Continuing Education programme.    </p>
+
+    <p>While in a postdoctoral position, I taught geometric optics to Master's students (Master Photo, L3 level) at the École Nationale Supérieure Louis Lumière (LL).    </p>
+
+    <p>Since joining the Computer Science Department (FIL) at the University of Lille (UL), I have been teaching in undergraduate (Licence) and Master's programmes affiliated with the Computer Science Department, including the Data Science Master's programme at Centrale Lille (CL). I also undertook some pedagogical responsabilities.  
+    </p>
+
+    <h2>Teaching experience</h2>
+
+    <div class="teaching-table-container">
+
+<table class="teaching-table">
+
+<thead>
+    <tr>
+        <th rowspan="2">Année</th>
+        <th rowspan="2">Cours</th>
+        <th rowspan="2">Niveau</th>
+        <th rowspan="2">Lieu</th>
+        <th colspan="3">Volume annuel</th>
+    </tr>
+    <tr>
+        <th>CM</th>
+        <th>TD</th>
+        <th>TP</th>
+    </tr>
+</thead>
+
+<tbody>
+
+    <!-- Intelligence artificielle et apprentissage -->
+
+    <tr class="category-row">
+        <td colspan="7" class="category">
+            🧠 Intelligence artificielle et apprentissage
+        </td>
+    </tr>
+
+    <tr>
+        <td>&gt;2026</td>
+        <td>Intelligence artificielle générative</td>
+        <td>M2</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">36h</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>2024–26</td>
+        <td>Optimisation &amp; modèles linéaires</td>
+        <td>L3</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">9h</td>
+        <td class="hours">9h</td>
+    </tr>
+
+    <tr>
+        <td>&gt;2024</td>
+        <td>Sciences des données 1</td>
+        <td>L2</td>
+        <td>UL</td>
+        <td></td>
+        <td></td>
+        <td class="hours">12h</td>
+    </tr>
+
+    <tr>
+        <td>2022–23</td>
+        <td>Introduction à l'intelligence artificielle</td>
+        <td>L2</td>
+        <td>SU</td>
+        <td></td>
+        <td></td>
+        <td class="hours">12h</td>
+    </tr>
+
+
+    <!-- Image et son -->
+
+    <tr class="category-row">
+        <td colspan="7" class="category">
+            🎧 Image et son
+        </td>
+    </tr>
+
+    <tr>
+        <td>2023</td>
+        <td>Optique géométrique</td>
+        <td>L3</td>
+        <td>LL</td>
+        <td class="hours">16h</td>
+        <td class="hours">28h</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>2020–23</td>
+        <td>Traitement de l'image et du son</td>
+        <td>M1</td>
+        <td>SU</td>
+        <td></td>
+        <td></td>
+        <td class="hours">16h</td>
+    </tr>
+
+
+    <!-- Informatique théorique -->
+
+    <tr class="category-row">
+        <td colspan="7" class="category">
+            ⚙️ Informatique théorique
+        </td>
+    </tr>
+
+    <tr>
+        <td>&gt;2024</td>
+        <td>Codage, détection et correction d'erreurs</td>
+        <td>L2</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">9h</td>
+        <td class="hours">9h</td>
+    </tr>
+
+    <tr>
+        <td>2024–26</td>
+        <td>Algorithmes et structures de données</td>
+        <td>L2</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">18h</td>
+        <td class="hours">18h</td>
+    </tr>
+
+    <tr>
+        <td>2024–26</td>
+        <td>Automates et langages réguliers</td>
+        <td>L2</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">9h</td>
+        <td class="hours">9h</td>
+    </tr>
+
+
+    <!-- Informatique appliquée -->
+
+    <tr class="category-row">
+        <td colspan="7" class="category">
+            🖥️ Informatique appliquée
+        </td>
+    </tr>
+
+    <tr>
+        <td>&gt;2025</td>
+        <td>Algorithmique et programmation 2</td>
+        <td>L2</td>
+        <td>UL</td>
+        <td class="hours">12h</td>
+        <td></td>
+        <td class="hours">24h</td>
+    </tr>
+
+    <tr>
+        <td>2024–26</td>
+        <td>Initiation à l'informatique en Python</td>
+        <td>L1</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">18h</td>
+        <td class="hours">18h</td>
+    </tr>
+
+    <tr>
+        <td>2023–24</td>
+        <td>Programmation orientée objet C++</td>
+        <td>M1</td>
+        <td>SU</td>
+        <td></td>
+        <td class="hours">6h</td>
+        <td class="hours">16h</td>
+    </tr>
+
+    <tr>
+        <td>2020–21</td>
+        <td>Informatique générale</td>
+        <td>L3</td>
+        <td>PS</td>
+        <td></td>
+        <td></td>
+        <td class="hours">40h</td>
+    </tr>
+
+    <tr>
+        <td>2019–20</td>
+        <td>Éléments de programmation II</td>
+        <td>L2</td>
+        <td>PS</td>
+        <td></td>
+        <td class="hours">20h</td>
+        <td class="hours">20h</td>
+    </tr>
+
+
+    <!-- Formation transversale -->
+
+    <tr class="category-row">
+        <td colspan="7" class="category">
+            📚 Formation transversale
+        </td>
+    </tr>
+
+    <tr>
+        <td>&gt;2025</td>
+        <td>Stage de fin de licence</td>
+        <td>L3</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">27h</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>&gt;2025</td>
+        <td>Python &amp; Tools for Research</td>
+        <td>M1</td>
+        <td>CL</td>
+        <td class="hours">12h</td>
+        <td></td>
+        <td class="hours">12h</td>
+    </tr>
+
+    <tr>
+        <td>2025–26</td>
+        <td>Démarche scientifique</td>
+        <td>L3</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">12h</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>2024–26</td>
+        <td>Outils pour le développement informatique</td>
+        <td>L1</td>
+        <td>UL</td>
+        <td></td>
+        <td class="hours">18h</td>
+        <td></td>
+    </tr>
+
+    <tr>
+        <td>2020–22</td>
+        <td>Projet de modélisation pluridisciplinaire</td>
+        <td>L3</td>
+        <td>PS</td>
+        <td></td>
+        <td class="hours">15h</td>
+        <td></td>
+    </tr>
+
+</tbody>
+
+</table> </div>
+
+  <h2>Teaching Responsibilities</h2>
+
+  <p>
+  Since my appointment as a permanent faculty member, I have held several teaching and academic responsibilities within the Computer Science Department of the Faculty of Science and Technology (FST): 
+    <p class="bullet">Coordinator of the <i>Python &amp; Tools for Research</i> course unit (12h lectures + 12h tutorials), taught in English in the first year of the Data Science Master's programme at Centrale Lille; </p> 
+    <p class="bullet">Coordinator of the <i>Algorithms &amp; Programming II</i> course unit (12h lectures + 24h tutorials), taught in the second year of the MIASHS Bachelor's programme; </p> 
+    <p class="bullet">Coordinator of final-year undergraduate internships for the Computer Science Bachelor's programme; </p>
+  </p>
+  <br>
+
+  <h2>International Activities</h2>
+
+  <p> As part of the university's international relations activities, I am a member of the committee responsible for reviewing applications submitted through the "Études en France" (EEF) programme. </p>
+  
+  <p> In addition to this involvement in the EEF committee, I undertook a two-week <i>Erasmus+ Teaching</i> exchange in May 2026, hosted by the <a target="_blank" href="https://informatica.ucm.es/" >Faculty of Computer Science at Universidad Complutense de Madrid (UCM)</a>. 
+
+  Conversely, I have co-supervised two internship students funded through <i>Erasmus+ Traineeship</i> scholarships from the <a target="_blank" href="https://www.upf.edu/web/mtg/about" >Music Technology Group (MTG) at Universitat Pompeu Fabra</a> in Barcelona. </p>
+
+</section>
+
+
+<!-- MUSIC -->
+
+<section id="music" class="page">
+
+    <h1>Music 🎼</h1>
+
+    <div class="subtitle-page">
+        Personal interests and musical activities
+    </div>
+    <hr>
+
+    <p>
+        Beyond academic research and teaching, music is an important part of my personal life. <br> <br>
+        I am a classical guitarist and vice-president of the mandolin orchestra <a target="_blank" href="https://www.pizzicatis.fr/">Pizzicatis</a>. <br> <br>
+        I am also involved — as composer, arranger, tenor and general secretary — in <a target="_blank" href="https://www.instagram.com/odysseemusicale/?hl=fr">Les Odysées Musicales</a>, a non-profit amateur musical theater association bringing together around 80 young adults and working professionals. The troupe unites passionate singers, actors, dancers, and a live orchestra of over 20 musicians to create and stage original musical productions. <br> <br>
+        Finally, I study harmony (musical/classical writing) at the <a target="_blank" href="https://www.paris.fr/lieux/conservatoire-municipal-w-a-mozart-centre-1595">Mozart Conservatory</a> (Paris 1).
+    </p>
+
+    <p>
+More personally, I am passionate about Video Game Music (VGM), both from a compositional point of view and in terms of everyday listening.
+    </p>
+
+    <h2>Coming soon...</h2>
+
+    <div class="card">
+        <h3>Coming soon...</h3>
+        <p>
+            .
+        </p>
+    </div>
+
+</section>
+
+
+<footer>
+    © 2027 Teytaut Yann · Academic Website
+    <br>
+    Built with HTML, CSS & JavaScript.
+</footer>
+
+
+</div>
+</main>
+
+
+<script>
+
+function showPage(pageId, button) {
+
+    // Hide all pages
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    // Show selected page
+
+    document.getElementById(pageId).classList.add('active');
+
+    // Update navigation
+
+    document.querySelectorAll('.navbar button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    // Return to top
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
